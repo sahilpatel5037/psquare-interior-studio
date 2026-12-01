@@ -77,3 +77,55 @@
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+
+/* Premium pass: layered snow, Christmas / New Year countdown, New Year wording after 25 Dec. */
+(function(){
+  var R = document.documentElement; if (!R.classList.contains("xm")) return;
+  var D = document, XMAS = Date.UTC(2026,11,24,18,30), NY = Date.UTC(2026,11,31,18,30);
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function run(){
+    var h = D.querySelector(".hero"); if (!h) return;
+    var phase = function(){ var n = Date.now(); return n < XMAS ? "xmas" : (n < NY ? "ny" : "ny2027"); };
+    /* countdown */
+    var strip = h.querySelector(".strip"), box = D.createElement("div"); box.className = "xm-count"; box.setAttribute("role","timer"); box.setAttribute("aria-live","off");
+    box.innerHTML = '<span class="xm-c-l"></span><span class="xm-c-n"></span>';
+    if (strip) strip.parentNode.insertBefore(box, strip); else h.querySelector(".wrap").appendChild(box);
+    var lab = box.querySelector(".xm-c-l"), num = box.querySelector(".xm-c-n");
+    function pad(x){ return x < 10 ? "0"+x : ""+x; }
+    function fmt(ms){ var s = Math.max(0, Math.floor(ms/1000)), d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+      return '<b>'+d+'</b><i>days</i><b>'+pad(hh)+'</b><i>hrs</i><b>'+pad(m)+'</b><i>min</i>'; }
+    function tick(){
+      var p = phase(), tg = D.querySelector(".xm-tag"), gr = D.querySelector(".xm-greet"), wish = D.querySelector(".xm-wish");
+      if (p === "xmas"){ lab.textContent = "Christmas in"; num.innerHTML = fmt(XMAS - Date.now()); }
+      else if (p === "ny"){ lab.textContent = "New Year in"; num.innerHTML = fmt(NY - Date.now());
+        if (tg) tg.textContent = "Merry Christmas \u00b7 Happy New Year 2027";
+        if (gr) gr.textContent = "Happy New Year from P Square"; }
+      else { lab.textContent = "Happy New Year"; num.innerHTML = '<b class="y">2027</b>';
+        if (tg) tg.textContent = "Happy New Year 2027";
+        if (gr) gr.textContent = "Happy New Year from P Square";
+        if (wish) wish.innerHTML = "Here is to a beautiful new year, and to spaces you love.<small>With love, the P Square family</small>"; }
+    }
+    tick(); setInterval(tick, 20000);
+    if (reduce) return;
+    /* back snow layer inside the hero, behind the headline, with scroll parallax */
+    var cv = D.createElement("canvas"); cv.className = "xm-snow-back"; cv.setAttribute("aria-hidden","true");
+    h.insertBefore(cv, h.querySelector(".wrap"));
+    var cx = cv.getContext("2d"), W, H, fl = [], k, narrow = window.innerWidth < 760;
+    function size(){ W = cv.width = h.clientWidth; H = cv.height = h.clientHeight; }
+    size(); window.addEventListener("resize", size);
+    var N = narrow ? 22 : 52;
+    for (k=0;k<N;k++) fl.push({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.3,v:.12+Math.random()*.32,a:.18+Math.random()*.32,p:Math.random()*6.28,s:.3+Math.random()*.5});
+    var sy = 0; window.addEventListener("scroll", function(){ sy = window.scrollY || 0; }, {passive:true});
+    (function loop(){
+      if (sy < H + 50){
+        cx.clearRect(0,0,W,H); var off = sy*.18;
+        for (var q=0;q<fl.length;q++){ var f = fl[q]; f.y += f.v; f.p += .008; f.x += Math.sin(f.p)*f.s*.4;
+          if (f.y > H+6) { f.y = -6; f.x = Math.random()*W; }
+          var yy = (f.y - off) % (H+12); if (yy < -6) yy += H+12;
+          cx.beginPath(); cx.arc(f.x, yy, f.r, 0, 6.283); cx.fillStyle = "rgba(255,244,222,"+f.a+")"; cx.fill(); }
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
+})();
