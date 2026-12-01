@@ -1,0 +1,18 @@
+name: Revert Christmas icons
+on:
+  schedule:
+    - cron: '30 18 6 1 *'
+  workflow_dispatch:
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore original favicon links
+        run: |
+          if [ "$(date -u +%Y%m%d%H%M)" -lt 202701061830 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then exit 0; fi
+          sed -i 's/favicon-xmas\.png/favicon.png/; s/apple-touch-icon-xmas\.png/apple-touch-icon.png/' site/index.html
+          git config user.name "xmas-revert"; git config user.email "xmas-revert@users.noreply.github.com"
+          git commit -am "Revert Christmas favicon (season over)" && git push
