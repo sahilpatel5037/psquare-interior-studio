@@ -1,0 +1,14 @@
+/* Christmas 2026 seasonal layer: Noir & Champagne Lights. Remove xmas.css/xmas.js links to revert. */
+.xm-lights{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.xm-lights i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.95),rgba(255,190,90,.14) 70%);animation:xmTw var(--d,5s) ease-in-out var(--l,0s) infinite alternate;opacity:var(--o,.6)}
+@keyframes xmTw{from{opacity:calc(var(--o,.6)*.35);transform:scale(.9)}to{opacity:var(--o,.6);transform:scale(1.08)}}
+.xm-wire{position:absolute;left:0;width:100%;top:calc(var(--hh) - 10px);height:70px;z-index:1;pointer-events:none;opacity:.9}
+.xm-wire path{fill:none;stroke:rgba(201,164,101,.45);stroke-width:1.4}
+.xm-wire circle{fill:#ffd88c;filter:drop-shadow(0 0 5px rgba(255,205,120,.9));animation:xmTw 3.6s ease-in-out infinite alternate}
+.xm-tag{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
+.xm-tag:before,.xm-tag:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.xm-tag:after{transform:scaleX(-1)}
+.xm-greet{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;padding:9px 20px;border:1px solid var(--line);background:rgba(18,17,16,.82);backdrop-filter:blur(8px);color:var(--gold2);font:500 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-radius:30px;white-space:nowrap;animation:xmGreet 9s ease both;pointer-events:none}
+@keyframes xmGreet{0%{opacity:0;transform:translate(-50%,10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,6px);visibility:hidden}}
+@media (max-width:640px){.xm-wire{height:44px}.xm-tag{font-size:.64rem;letter-spacing:.26em}.xm-greet{font-size:.68rem;letter-spacing:.14em;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.xm-lights i,.xm-wire circle{animation:none}.xm-greet{animation:none;display:none}}
