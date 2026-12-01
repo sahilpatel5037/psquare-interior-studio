@@ -87,3 +87,5 @@ html.xm .sv:hover:before,html.xm .sv:focus-within:before,html.xm .sv:active:befo
 html.xm .sv{transition:border-color .4s,box-shadow .4s}
 html.xm .sv:hover{border-color:rgba(238,214,162,.5);box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 0 1px rgba(238,214,162,.12)}
 @media (prefers-reduced-motion:reduce){html.xm.fx-js .hero-img{animation:none}html.xm .sv:before{display:none}.xm-snow-back{display:none}}
+.xm-c-n b{min-width:1.1ch;text-align:right}
+@media (max-width:760px){.xm-c-n{gap:4px}.xm-c-n b{font-size:1.1rem}.xm-c-n i{margin-right:4px;letter-spacing:.14em}.xm-count{gap:8px}}

@@ -92,8 +92,8 @@
     if (strip) strip.parentNode.insertBefore(box, strip); else h.querySelector(".wrap").appendChild(box);
     var lab = box.querySelector(".xm-c-l"), num = box.querySelector(".xm-c-n");
     function pad(x){ return x < 10 ? "0"+x : ""+x; }
-    function fmt(ms){ var s = Math.max(0, Math.floor(ms/1000)), d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
-      return '<b>'+d+'</b><i>days</i><b>'+pad(hh)+'</b><i>hrs</i><b>'+pad(m)+'</b><i>min</i>'; }
+    function fmt(ms){ var s = Math.max(0, Math.floor(ms/1000)), d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sc = s%60;
+      return '<b>'+d+'</b><i>days</i><b>'+pad(hh)+'</b><i>hrs</i><b>'+pad(m)+'</b><i>min</i><b>'+pad(sc)+'</b><i>sec</i>'; }
     function tick(){
       var p = phase(), tg = D.querySelector(".xm-tag"), gr = D.querySelector(".xm-greet"), wish = D.querySelector(".xm-wish");
       if (p === "xmas"){ lab.textContent = "Christmas in"; num.innerHTML = fmt(XMAS - Date.now()); }
@@ -105,7 +105,7 @@
         if (gr) gr.textContent = "Happy New Year from P Square";
         if (wish) wish.innerHTML = "Here is to a beautiful new year, and to spaces you love.<small>With love, the P Square family</small>"; }
     }
-    tick(); setInterval(tick, 20000);
+    tick(); setInterval(tick, 1000);
     if (reduce) return;
     /* back snow layer inside the hero, behind the headline, with scroll parallax */
     var cv = D.createElement("canvas"); cv.className = "xm-snow-back"; cv.setAttribute("aria-hidden","true");
