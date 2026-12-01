@@ -1,6 +1,6 @@
 /* Christmas 2026 seasonal layer. Shows only until 6 Jan 2027, then does nothing. */
 (function(){
-  if (Date.now() > Date.UTC(2027,0,6,18,30)) return;
+  if (Date.now() > Date.UTC(2027,0,6,18,30) || document.documentElement.classList.contains("xm")) return;
   var h = document.querySelector(".hero"); if (!h) return;
   var lay = document.createElement("div"); lay.className = "xm-lights"; lay.setAttribute("aria-hidden","true");
   var narrow = window.innerWidth < 700, n = narrow ? 16 : 30, sizes = [14,22,34,50,70], s = 7;
