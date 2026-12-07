@@ -14,6 +14,11 @@ window.PSQ_CONFIG = {
   ADDRESS: "K Raheja Rd, Gandhinagar, Gujarat 382426",          // shown in Contact + footer (placeholder until the full address is known)
   CITY: "Gandhinagar",
   MAP_URL: "https://maps.app.goo.gl/EPGCdgfmAa5Q4Gja9",
+  // YOUTUBE. The Videos section, nav link and footer link stay hidden until YOUTUBE_LIVE is true.
+  // Set it to true once the first video on the channel is public. Adding ?yt=1 to the page address previews it any time.
+  YOUTUBE_CHANNEL_ID: "UCEKEUmKBJjbcc55vNHW8fPg",
+  YOUTUBE_URL: "https://www.youtube.com/@psquareinteriorstudio",
+  YOUTUBE_LIVE: false,
   INSTAGRAM: "https://www.instagram.com/p_square_interior_studio/",
   GOOGLE_REVIEWS_URL: "",                   // "" hides the "Read all reviews" button
   // Studio walkthrough loop (always starts muted; a Sound button appears when STUDIO_VIDEO_HAS_SOUND is true) + its poster. Swap both here to change the video.
